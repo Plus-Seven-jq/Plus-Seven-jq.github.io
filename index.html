@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: 'unsafe-inline' 'unsafe-eval'; script-src 'self' https://unpkg.com 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#2c5aa0">
+    <title>Innovate Solutions</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <h1 class="logo">Innovate Solutions</h1>
+        <nav class="nav">
+            <button class="nav-btn active" data-page="home">首页</button>
+            <button class="nav-btn" data-page="recommend">推荐案例</button>
+        </nav>
+    </header>
+
+    <main class="main">
+        <!-- 首页内容 -->
+        <section id="home" class="page active">
+            <div class="upload-section">
+                <h2>文件分析与智能洞察</h2>
+                <p class="subtitle">上传您的文件，获取专业的AI分析报告</p>
+                
+                <div class="upload-container">
+                    <input type="file" id="fileInput" class="file-input" accept=".pdf,.doc,.docx,.txt,.jpg,.png" multiple>
+                    <label for="fileInput" class="upload-btn">
+                        <span class="upload-icon">📁</span>
+                        <span>选择文件</span>
+                    </label>
+                </div>
+                
+                <div class="preview-section">
+                    <h3>文件预览</h3>
+                    <div class="preview-window" id="previewWindow">
+                        <div class="preview-placeholder">
+                            <span class="placeholder-icon">👁️</span>
+                            <p>文件预览将显示在这里</p>
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-controls">
+                        <button class="analyze-btn" id="analyzeBtn" disabled>开始AI分析</button>
+                        <div class="file-info" id="fileInfo"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 推荐案例页面 -->
+        <section id="recommend" class="page">
+            <div class="recommend-section">
+                <h2>企业转型成功案例</h2>
+                <p class="subtitle">探索真实的企业数字化转型成功故事</p>
+                
+                <div class="cards-container" id="cardsContainer">
+                    <!-- 案例卡片将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 分析结果模态框 -->
+    <div class="modal" id="analysisModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <h3>AI分析结果</h3>
+            <div class="analysis-result" id="analysisResult">
+                <div class="loading" id="loadingIndicator">
+                    <div class="spinner"></div>
+                    <p>AI正在分析您的文件...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 专业Word文档预览库 -->
+    <script src="https://unpkg.com/mammoth@1.6.0/mammoth.browser.min.js"></script>
+    <script src="https://unpkg.com/docx-preview@0.1.8/dist/docx-preview.min.js"></script>
+    <script src="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>

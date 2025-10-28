@@ -1,0 +1,17 @@
+{
+  "name": "innovate-solutions",
+  "version": "1.0.0",
+  "description": "智能文件分析平台",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve . -p 3000",
+    "build": "echo 'Static site - no build required'",
+    "preview": "npx serve . -p 3000"
+  },
+  "keywords": ["ai", "file-analysis", "static-site"],
+  "author": "Innovate Solutions",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.1"
+  }
+}
